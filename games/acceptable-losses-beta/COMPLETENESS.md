@@ -2,7 +2,7 @@
 
 Produced by Jack Orville Rose Jr
 
-**Level 2 of 4: Playable.** Not ready for the library yet.
+**Level 2 of 4: Playable.** Put in the library at this level because Jack asked for it.
 
 Only things seen working in the running Beta count as Verified. Mission endings were reached by a test that healed our side and damaged the target, so they do not count as played.
 
@@ -15,7 +15,7 @@ Only things seen working in the running Beta count as Verified. Mission endings 
 | Rules (side by side runs) | 35 | 37 | 94% | Missions 3 and 7 vary in the original too |
 | Dialogue, jokes and signs | 6 | 6 | 100% | Six parts of the script compared word for word |
 | Endings | 5 | 5 | 100% | Skirmish won and lost, mission won and lost, campaign won |
-| Soundtrack | 0 | 2 | 0% | Original tracks: Can't test here. New soundtrack: Missing |
+| Soundtrack | 0 | 1 | 0% | The original tracks, kept. Can't test: no way to listen here |
 | Effects and background | 0 | 2 | 0% | Can't test: no way to listen here |
 | Settings: change, keep, reset | 62 | 62 | 100% | By script |
 | Saves | 4 | 4 | 100% | Save and load, save code, saved on graphics loss, first game untouched |
@@ -38,7 +38,7 @@ Only things seen working in the running Beta count as Verified. Mission endings 
 ## Not done
 
 1. Play all 10 missions from start to finish with ordinary controls.
-2. New soundtrack, with the present one as Classic, and a sound test screen.
+2. A new soundtrack was planned and then dropped: the original one stays.
 3. Frame rate: there is no graphics card here, so none was measured.
 
 ## Check these yourself
