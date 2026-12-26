@@ -1,0 +1,35 @@
+<style>/* The Beta's desk: painted steel for the console, manila files for the paperwork. Produced by Jack Orville Rose Jr */
+:root{--shell:#6f6d55;--shell2:#4c4b3b;--shell3:#8d8a6e;--paper:#e9dfc2;--lit:#e4dcc2;--edge:#23261f}
+#hud .shell{background:linear-gradient(#0000,#0003),url(tex/s/h_paint_c.webp) center/340px;background-blend-mode:multiply,overlay;background-color:#8a8768;border-radius:0;box-shadow:inset 0 2px 0 #c9c6a6aa,inset 0 -3px 0 #0007,0 4px 18px #000a;color:#f1ead6}
+#hud #dol,#hud #goal{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 #fff8 inset,0 5px 16px #0009;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+#top{height:48px;border-radius:0}#top .gauge{border-radius:2px;border:2px solid #1c1d17;box-shadow:inset 0 3px 8px #000,0 1px 0 #ffffff40}
+.key{border-radius:2px;box-shadow:inset 0 2px 0 #fff9,inset 0 -4px 0 #0003,0 2px 0 #0006}.key:hover:not(:disabled){background:#fff8e0}.key.on{background:#c8dc1e;color:#23261f;box-shadow:inset 0 3px 5px #0006}
+.key.go{box-shadow:inset 0 2px 0 #ff9a83,inset 0 -4px 0 #0004,0 2px 0 #0006}
+#cards{border-radius:0;background:#0005}.card,.mi,.sm,.lm,.wd,.r{border-radius:2px}#mapbox{border-radius:0;box-shadow:0 0 0 3px #1c1d17,0 0 0 5px #b9b592}
+#dock .info,#dock .info p{color:#f1ead6}#hud #dock{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.sheet{background:#4a4337f2 repeating-linear-gradient(90deg,#0000 0 118px,#0003 118px 120px);padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#pause{background:#1b1a1399;justify-content:flex-start}#pause .form{margin-left:clamp(0px,6vw,110px)}
+.form.shell{background:var(--paper);border-radius:0;box-shadow:0 1px 0 #fff8 inset,0 20px 60px #000c;clip-path:polygon(0 24px,16px 0,min(300px,56%) 0,calc(min(300px,56%) + 20px) 24px,100% 24px,100% 100%,0 100%);padding-top:42px;scrollbar-width:thin;scrollbar-color:#8d8a6e #0000}
+.form header{border-bottom:3px solid var(--edge);padding-bottom:10px}
+#title{background:linear-gradient(90deg,#14130ee8 0,#14130e9a 40%,#0000 70%)}
+#title h1:first-line{letter-spacing:-.01em}#title h1{background:none;color:#f0e7c6;-webkit-text-fill-color:#f0e7c6;text-shadow:0 1px 0 #cfc59c,0 2px 0 #a89f78,0 3px 0 #575034,0 4px 0 #2b2818,0 8px 26px #000d}
+#title h1 .beta{-webkit-text-fill-color:#23261f;filter:none}
+#title .menu{gap:0;width:min(470px,100%);border-top:2px solid #e9dfc288}
+#title .menu>.key,#title .menu>.seg>.key{background:none;color:#f1ead6;box-shadow:none;border-bottom:1px solid #e9dfc255;text-align:left;border-radius:0;padding:0 12px;min-height:clamp(40px,6.4vh,54px)}
+#title .menu>.key.go{font:400 clamp(28px,3.4vw,42px)/1 var(--t);min-height:clamp(52px,8.4vh,76px)}
+#title .menu>.seg{gap:0}#title .menu .key:hover,#title .menu .key:focus-visible,#title .menu .key.gpf{background:#c8dc1e;color:#23261f;outline:0!important;box-shadow:none!important}
+#title .menu #diff .key.on,#title .menu #qual .key.on{color:#c8dc1e;box-shadow:inset 0 -4px 0 #c8dc1e}#title .menu #diff .key.on:hover,#title .menu #qual .key.on:hover{color:#23261f}
+#title .lab{padding:10px 12px 2px;font-size:15px;opacity:.8}
+/* settings */
+#sett .form{width:min(1120px,100%);height:min(760px,100%);display:flex;flex-direction:column;overflow:hidden}#sT{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}#sT .key{font-size:18px;min-height:44px}
+#sB{flex:1;overflow:auto;columns:2 380px;column-gap:26px;scrollbar-width:thin;scrollbar-color:#8d8a6e #0000;padding:2px}#sB h3{font:400 21px/1 var(--t);margin:12px 0 4px;break-after:avoid;color:#a52a16}#sB h3:first-child{margin-top:2px}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) 40px 118px 40px;align-items:center;min-height:44px;border-bottom:1px solid #23261f44;font:600 17px/1.15 var(--f);break-inside:avoid}.sr.on{background:#23261f;color:#f1ead6}.sr span{padding:0 8px}.sr b{text-align:center;font:700 17px/1.1 var(--f)}.sr button{height:42px;background:none;color:inherit;font:700 22px/1 var(--f);padding:0}.sr button:hover{background:#c8dc1e;color:#23261f}
+#sD{min-height:46px;padding:9px 4px 0;border-top:3px solid var(--edge);font:500 16px/1.3 var(--b)}#sF{display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
+@media(max-width:760px){#title{background:linear-gradient(#14130ed0,#14130eb0 55%,#14130ed8)}#title .sub{padding-right:34px}}
+@media(max-width:640px){.sr{grid-template-columns:minmax(0,1fr) 44px 92px 44px}#pause .form{margin-left:0}}
+@media(max-width:920px){#sB{padding-right:30px}}
+@media(max-height:520px){#sett .form{display:block;overflow:auto;height:100%}#sB{overflow:visible;columns:1}#sD{min-height:0;border-top-width:2px}#sett h2{font-size:22px}#sett header{padding-bottom:4px}}
+@media(min-width:2200px) and (min-height:1000px){#title>*,.sheet>.form{zoom:1.35}}
+@media(min-width:1700px){body{zoom:1}#title .sub{font-size:24px;max-width:640px}.form p,.cols p,#sD{font-size:19px!important}.sr,.sr b{font-size:21px}#hud #dol p{font-size:21px}#hud #goal{width:320px}#hud #goal p{font-size:18px}#hud #goal h3{font-size:22px}}
+</style>
+<section class="sheet" id="sett" hidden><div class="form shell"><header><h2>Settings</h2><button class="key" data-close="sett">Close</button></header><div id="sT"></div><div id="sB"></div><div id="sD"></div><div id="sF"><button class="key" id="sR1">Reset this page</button><button class="key" id="sR2">Reset everything</button><button class="key" id="sSave">Copy a save code</button><button class="key" id="sLoad">Use a save code</button></div></div></section>

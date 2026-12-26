@@ -1,0 +1,6 @@
+import sys; sys.path.insert(0,'/home/claude/_al/tools'); from run import *
+serve()
+with sync_playwright() as p:
+    b,g,log=open_game(p,'beta','low',2560,1080); print(ready(g)[:30],flush=True); g.evaluate("game.begin(false,{m:'m1',map:'flats'})"); g.evaluate("for(let i=0;i<60;i++)game.step(.05,0,false);game.step(.05,0,true);game.step(.05,0,true)"); g.screenshot(path='/home/claude/_al/ui/uw_play.png'); print('uw',log[:3],flush=True); b.close()
+    b,g,log=open_game(p,'beta','low',844,390,has_touch=True,is_mobile=True); ready(g); g.evaluate("game.openSet()"); g.wait_for_timeout(200); g.screenshot(path='/home/claude/_al/ui/pl_set.png'); b.close()
+    b,g,log=open_game(p,'beta','low'); print('a',flush=True); g.add_init_script("window.__pad={id:'Test pad (STANDARD GAMEPAD)',index:0,connected:true,mapping:'standard',timestamp:1,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0,touched:false}))};navigator.getGamepads=()=>[window.__pad,null,null,null]"); print('b',flush=True); g.reload(); print('c',g.evaluate("[!!window.__pad,document.getElementById('ask').hidden,document.getElementById('loadT').textContent,document.getElementById('menu').hidden]"),log[:4],flush=True); g.wait_for_timeout(12000); print('d',g.evaluate("[document.getElementById('loadT').textContent,document.getElementById('menu').hidden]"),log[:4],flush=True); b.close()
