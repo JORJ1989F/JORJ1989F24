@@ -2039,7 +2039,7 @@ function readPad(){let l;try{l=navigator.getGamepads?.()}catch(e){gpad.err='This
   if(g&&g.id!==gpad.id){gpad.id=g.id;gpad.kind=/054c|playstation|dualshock|dualsense|sony/i.test(g.id)?'ps':/057e|nintendo|switch|joy-con/i.test(g.id)?'nin':'xbox'}if(g)gpad.i=g.index;return g}
 const dz2=(x,y)=>{const m=hypot(x,y);if(m<.18)return[0,0];const k=min(1,(m-.18)/.8);return[x/m*k*k,y/m*k*k]};
 const hit=i=>gpad.now[i]&&!gpad.was[i], up2=i=>!gpad.now[i]&&gpad.was[i], shown=e=>e&&!e.hidden&&e.getClientRects().length>0;
-function rumble(s,ms=180){if(!gpad.rum||!gpad.on)return;try{navigator.getGamepads()[gpad.i]?.vibrationActuator?.playEffect?.('dual-rumble',{duration:ms,strongMagnitude:clamp(s),weakMagnitude:clamp(s*.7)})?.catch?.(()=>{})}catch(e){}}
+function rumble(s,ms=180){window.Rumble&&Rumble.phone(s,ms);if(!gpad.rum||!gpad.on)return;try{navigator.getGamepads()[gpad.i]?.vibrationActuator?.playEffect?.('dual-rumble',{duration:ms,strongMagnitude:clamp(s),weakMagnitude:clamp(s*.7)})?.catch?.(()=>{})}catch(e){}}
 function padOff(){if(!gpad.on)return;gpad.on=false;gpad.dock=false;focusOn(null);$('pad').hidden=true;gpad.sig='';dragBox=null;gpad.brush=0}
 addEventListener('pointermove',e=>{if(gpad.on&&(abs(e.movementX)+abs(e.movementY)>2||e.pointerType==='touch'))padOff()},true);addEventListener('pointerdown',()=>{padOff();audioOn()},true);addEventListener('keydown',()=>audioOn(),true);
 /* ---- moving a highlight between buttons ---- */

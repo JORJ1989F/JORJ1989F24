@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="acceptable-losses-beta"></script>
+<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="acceptable-losses-beta" data-look="cap:0.8"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js" data-pop='{"line":1.3,"rim":1.1,"sat":0.12,"lift":0.12,"back":0.1,"calm":0.1,"vivid":1.04}'></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <title>Acceptable Losses Beta</title>
 <link rel="icon" href="art/icon.png">
@@ -287,7 +288,7 @@ var gl=null,maxT=0,maxL=0,name='';try{var c=document.createElement('canvas');gl=
 if(!gl){$('title').hidden=false;$('loadT').textContent='This browser cannot draw the game: it needs WebGL 2. Try a current Chrome, Edge, Firefox or Safari, with hardware acceleration on.';return}
 var touch=matchMedia('(pointer:coarse)').matches,soft=/swiftshader|llvmpipe|software|basic render/i.test(name),strong=/RTX|RX [67-9]\d{3}|Apple M\d|Arc A7|GTX 1[06-9]/i.test(name),mem=navigator.deviceMemory||8;
 var no={};if(maxT<4096)no.high=no.ultra='This device cannot hold pictures that large';else if(maxT<8192&&touch)no.ultra='Too much for this device';
-var rec=soft||mem<=4?'low':touch?'low':strong?'high':'med',bad=get('boot'),last=get('auto')==='1'?'auto':get('q'),at=0,items=[],busy=false,skip=get('noask')==='1';
+var rec='low',bad=get('boot'),last=get('auto')==='1'?'auto':get('q'),at=0,items=[],busy=false,skip=get('noask')==='1';
 if(bad){rec='low';$('askP').textContent=bad==='lost'?'The graphics card gave up last time, so Quick is ticked. You can still pick another.':'The game did not finish starting last time, so Quick is ticked. You can still pick another.';$('askP').className='why'}
 function row(q){var b=document.createElement('button');b.type='button';b.dataset.q=q[0];b.innerHTML='<i></i><b>'+q[1]+(q[0]===rec?'<u>Recommended</u>':'')+'</b><span>'+(no[q[0]]||q[2])+'</span><em>'+SIZE[q[0]]+' MB</em>';b.disabled=!!no[q[0]];b.onclick=function(){go(q[0])};b.onpointerenter=function(e){if(e.pointerType==='mouse')mark(items.indexOf(b))};$('qs').appendChild(b);items.push(b)}
 function mark(i){at=(i+items.length)%items.length;if(items[at].disabled){return mark(at+(mark.d||1))}for(var k=0;k<items.length;k++)items[k].classList.toggle('on',k===at);items[at].focus({preventScroll:false})}
