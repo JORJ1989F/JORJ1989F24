@@ -104,3 +104,10 @@ The tools that make this folder from the first game are in `source/acceptable-lo
 
 - Escape never reached the game, because the shared menu took it. The manual says it cancels. In the Beta it does. This is the one deliberate change to a control.
 - The level called Potato is called Quick here, to match the question at the start.
+
+## Faults in the Beta, put right
+
+- Building pads came out too dark, their sides most of all. It showed most on Slag Works. The bump map for paving leaned to one side, because its height was halved but the two heights next to it were not.
+- 33 soft edges in the drawing code were written with their ends the wrong way round. Most graphics cards draw them anyway, but the rules of the language leave the answer open, so some could draw smoke, dust, glow or ground wrongly. They are now written the defined way and look the same.
+- 224 triangles with no size were taken out of the models. They could not be seen.
+- Checked by replaying 17 battles for three minutes each on the old and new versions with the same dice: every unit, building, kill and line matched. All 24 maps still open and draw.

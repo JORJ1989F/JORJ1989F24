@@ -121,4 +121,25 @@ base=mb(SRC+'vendor/three.core.min.js',SRC+'vendor/three.module.min.js',SRC+'ven
 sz={k:'%.0f'%((base+mb(*tx(p,hullN+flat)))/1e6) for k,p in(('low','s/'),('med',''),('high',''),('ultra',''))}; sz['auto']=sz['low']; sz=dict(low='4',med='17',high='17',ultra='17',auto='4') # measured with last.py
 print('sizes',sz)
 s=s.replace('@@CHOOSER@@',ch.replace('@@SIZES@@',json.dumps(sz)))
+# ---- faults in the drawing code, put right on the finished game ----
+# smoothstep with its edges the wrong way round has no defined answer in GLSL, so a graphics card may draw anything. Same curve, written the defined way.
+def forward(t):
+    out=[];p=n=0
+    for m in re.finditer(r'smoothstep\(',t):
+        if m.start()<p: sys.exit('nested smoothstep: '+t[m.start():m.start()+80])
+        d=0;st=k=m.end();a=[]
+        while True:
+            c=t[k]
+            if c in ')]' and d==0: a.append(t[st:k]); break
+            if c==',' and d==0: a.append(t[st:k]); st=k+1
+            d+=(c in '([')-(c in ')]'); k+=1
+        num=lambda x:re.fullmatch(r'-?[\d.]+',x)
+        back=num(a[0]) and num(a[1]) and float(a[0])>float(a[1]) or a[:2]==['th','th*.4']
+        if back: out.append(t[p:m.start()]+f'(1.-smoothstep({a[1]},{a[0]},{a[2]}))'); p=k+1; n+=1
+    if n!=33: sys.exit(f'expected 33 backward smoothsteps, got {n}')
+    return ''.join(out)+t[p:]
+game=forward(game)
+# triangles with no area: nothing to see, and no direction to light them from
+kx='k.subVectors(b,a).cross(_v.subVectors(c,a)).normalize();'; assert game.count(kx)==1
+game=game.replace(kx,'k.subVectors(b,a).cross(_v.subVectors(c,a));if(k.lengthSq()<1e-16)continue;k.normalize();')
 open(OUT+'game.js','w',encoding='utf-8').write(game)

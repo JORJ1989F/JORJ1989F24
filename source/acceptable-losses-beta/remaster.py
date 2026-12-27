@@ -66,7 +66,7 @@ cut("void main(){ if(l==14){vec4 t=texture2D(uSign,vUv);","const SIGNS=","""void
   else if(l==4){s.a*=mix(vec3(1.),rel*vec3(1.05,.95,.88),.7);pk=.6;}
   else if(l==7){float bare=smoothstep(.02,-.03,ph.r-ph.b*1.05);s.a=ph*vec3(3.1,2.9,2.8);s.a=mix(s.a,vec3(dot(s.a,vec3(.33))),.35);s.m=bare*.7;s.r=mix(.9,.5,bare);s.o=.75+.25*pn.b;s.h=pn.b*.2;pk=1.1;}
   else if(l==15){s.a=vec3(.62,.56,.50)*rel;s.r=.95;s.h=0.;s.o=.5+.5*pn.b;pk=1.5;}
-  else{vec3 to=l==8?vec3(.52,.405,.28):l==9?vec3(.47,.385,.285):l==10?vec3(.46,.33,.235):l==11?vec3(.43,.37,.30):l==12?vec3(.33,.30,.17):vec3(.42,.40,.36);vec3 nt=mix(rel*to,ph*dot(to,vec3(.33))/max(dot(uPhM,vec3(.33)),.004),.4);s.a=l==13?nt*(.35+.65*s.o):nt;s.h=l==13?s.h*.5:0.;if(l!=13){hx=0.;hy=0.;}s.r=.9-(pn.b-.5)*.1;s.m=0.;s.o=l==13?s.o:.55+.45*smoothstep(0.,.5,pn.b);pk=1.25;}}
+  else{vec3 to=l==8?vec3(.52,.405,.28):l==9?vec3(.47,.385,.285):l==10?vec3(.46,.33,.235):l==11?vec3(.43,.37,.30):l==12?vec3(.33,.30,.17):vec3(.42,.40,.36);vec3 nt=mix(rel*to,ph*dot(to,vec3(.33))/max(dot(uPhM,vec3(.33)),.004),.4);s.a=l==13?nt*(.35+.65*s.o):nt;s.h=l==13?s.h*.5:0.;if(l!=13){hx=0.;hy=0.;}else{hx*=.5;hy*=.5;}s.r=.9-(pn.b-.5)*.1;s.m=0.;s.o=l==13?s.o:.55+.45*smoothstep(0.,.5,pn.b);pk=1.25;}}
  if(uOut<.5){gl_FragColor=vec4(sqrt(clamp(s.a,0.,1.)),clamp(s.r,.04,1.));return;}
  if(l==7||l==15){hx=s.h;hy=s.h;}
  float k=l==10?7.:l>=8?4.5:3.2;vec2 n=vec2(s.h-hx,s.h-hy)*k+(pn.xy*2.-1.)*pk;n/=sqrt(1.+dot(n,n));gl_FragColor=vec4(n*.5+.5,clamp(s.o,0.,1.),clamp(s.m,0.,1.));}`;
