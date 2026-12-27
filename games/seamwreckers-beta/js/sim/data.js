@@ -42,8 +42,9 @@ export const DIFF = [
   { name: 'Night terror', note: 'Opens when you finish any game', aim: .02, react: .1, fire: .6, dmg: 1.25, mob: 5, turbo: 1, heal: .35, regen: .85 },
 ];
 
+export const READY = [0]; // which of the three nights can be played
 export const GAMES = [
-  { id: 'lights', n: 1, title: 'Lights Out', short: 'Lights Out', year: 'The first night', col: '#ffb14a', rule: 'Last light burning wins', how: ['Every car runs on a night light. When the light goes out, so do you.', 'Each time a car is wrecked, a lamp in the arena goes out with it.', 'Turn your headlights off in the dark and rivals lose you. The Lint does not.'],
+  { id: 'lights', n: 1, title: 'Seamwreckers', short: 'Seamwreckers', year: 'Two o’clock', col: '#ffb14a', rule: 'Last light burning wins', how: ['Every car runs on a night light. When the light goes out, so do you.', 'Each time a car is wrecked, a lamp in the arena goes out with it.', 'Turn your headlights off in the dark and rivals lose you. The Lint does not.'],
     arenas: ['cellar', 'row', 'hospital', 'garden', 'attic'],
     intro: 'The clocks go back once a year, and one hour happens twice. The first time, it belongs to the house. The second time, it belongs to whatever the toys are afraid of. Tonight twelve toys climbed off one bed with their eyes open and nobody behind them. They went down to the cellar and built cars.' },
   { id: 'moths', n: 2, title: 'Moth Season', short: 'Moth Season', year: 'The second night', col: '#d9c27a', rule: 'First to wind enough golden thread', how: ['Golden thread is lying about. Drive over a spool to wind it on.', 'Wreck a car and it drops half of what it was carrying.', 'Moths are eating the floor. When it starts to fray, be somewhere else.'],

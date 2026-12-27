@@ -2,7 +2,7 @@
 import { clamp, hyp } from '../core/math.js';
 import { S } from './settings.js';
 // name, label, size, x and y from the corner
-const B = [['fire', 'Fire', 84, 8, 62], ['spc', 'Special', 66, 100, 34], ['turbo', 'Turbo', 66, 94, 112], ['hand', 'Slide', 58, 14, 156], ['hop', 'Hop', 58, 84, 188], ['pins', 'Pins', 58, 176, 88], ['brake', 'Brake', 58, 172, 14], ['next', 'Swap', 52, 158, 162], ['lights', 'Lights', 46, 14, 224], ['pause', 'II', 46, 0, 0]];
+const B = [['fire', 'Fire', 84, 8, 62], ['spc', 'Special', 66, 100, 34], ['turbo', 'Turbo', 66, 94, 112], ['hand', 'Slide', 58, 14, 156], ['hop', 'Hop', 58, 84, 188], ['pins', 'Pins', 58, 176, 88], ['brake', 'Brake', 58, 172, 14], ['next', 'Swap', 52, 158, 162], ['lights', 'Lights', 48, 170, 222], ['pause', 'II', 46, 0, 0]];
 export class Touch {
   constructor(app) {
     this.app = app; const el = this.el = document.getElementById('touch'); el.innerHTML = '<div class="zone"></div><div class="stk"><i></i></div>' + B.map(([k, n, w, x, y]) => `<button type="button" data-k="${k}" aria-label="${n}" style="--w:${w}px;--x:${x}px;--y:${y}px">${n}</button>`).join(''); this.st = el.querySelector('.stk'); this.kn = this.st.firstChild; this.dn = new Map(); this.sx = 0; this.sy = 0; this.sid = null; this.hit = {}; const P = el.querySelector('[data-k=pause]'); P.style.cssText = 'width:46px;height:46px;right:calc(50% - 23px);bottom:auto;top:calc(var(--st) + 52px)';
