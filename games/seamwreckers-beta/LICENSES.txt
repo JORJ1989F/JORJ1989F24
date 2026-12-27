@@ -1,0 +1,9 @@
+Seamwreckers Beta. Produced by Jack Orville Rose Jr
+
+Story, arenas, cars, weapons, characters' night looks, pictures drawn in code, music and sound effects: made for this game.
+The cast comes from Seamrippers, also produced by Jack Orville Rose Jr.
+
+three.js r170, MIT licence (vendor/).
+Surface pictures in tex/: Poly Haven and ambientCG, CC0. Resized and recompressed for this game.
+Tree leaf picture in tex/: EZ-Tree by Daniel Greenheck, MIT licence.
+Lettering in fonts/: Skranji, Alegreya Sans and IM Fell English, SIL Open Font License 1.1. The licence texts are beside the fonts.
