@@ -1,5 +1,9 @@
 # JORJ1989F24: Acceptable Losses Beta and Seamwreckers Beta
 
+## December 30, 2026: one copy of each game
+
+Acceptable Losses Beta was removed from this repo because it was a duplicate. The copy in [JORJ1989F10](https://github.com/JORJ1989F/JORJ1989F10) is the same game, plus pausing when the window loses focus, P to pause, and keeping the screen awake. The library opens it from there.
+
 **Acceptable Losses Beta** (0.9). The world ended over a software update. Build a base in what is left and get rid of Gary, on 24 maps from Gravel Flats to Ganymede.
 
 It is a Beta: playable, with some testing left. What is done and what is left: [`COMPLETENESS.md`](games/acceptable-losses-beta/COMPLETENESS.md).
@@ -10,7 +14,6 @@ Part of [J@ck's Projects](https://jorj1989f.github.io/JORJ1989F10/).
 
 | Title | Folder | Size | First version |
 | --- | --- | --- | --- |
-| Acceptable Losses Beta | `games/acceptable-losses-beta/` | 27 MB | [Acceptable Losses](https://jorj1989f.github.io/JORJ1989F05/games/acceptable-losses/) |
 | Seamwreckers Beta | `games/seamwreckers-beta/` | 12 MB | New, starring the cast of Seamrippers |
 
 ## Turn the site on
